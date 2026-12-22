@@ -7,10 +7,10 @@ def from_morse(morse):
     codes = morse.split(' ')
     for code in codes:
         try:
-            equivalent = english_dict[letter]
+            equivalent = morse_dict[code]
         except KeyError:
-            equivalent = '?'
-        translation += equivalent+' '
+            equivalent = '(?)'
+    translation += equivalent
     return translation
 
 loop = True
