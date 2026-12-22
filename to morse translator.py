@@ -1,20 +1,18 @@
-def to_morse(words):
-    morse = [".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", 
-             "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-", 
-             "..-", "...-", ".--", "-..-", "-.--", "--..", "/"]
-    english = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", 
-               "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", 
-               "u", "v", "w", "x", "y", "z", " "]
-    
-    translation = ""
-    for i in words.lower():
-        if i in english:
-            i_index = english.index(i)
-            equivalent = morse[i_index]
-            translation += equivalent + " "
-        else:
-            translation += "? "  # Unknown character
-    return translation.strip()
+def to_morse(english):
+    translation = ''
+    english_dict = {'a': '.-', 'b': '-...', 'c': '-.-.', 'd': '-..', 'e': '.', 'f': '..-.',
+                'g': '--.', 'h': '....', 'i': '..', 'j': '.---', 'k': '-.-', 'l': '.-..',
+                'm': '--', 'n': '-.', 'o': '---', 'p': '.--.', 'q': '--.-', 'r': '.-.',
+                's': '...', 't': '-', 'u': '..-', 'v': '...-', 'w': '.--', 'x': '-..-',
+                'y': '-.--', 'z': '--..', ' ':'/', ',':'','.':''}
+    letters = [*english]
+    for letter in letters:
+        try:
+            equivalent = english_dict[letter]
+        except KeyError:
+            equivalent = '?'
+        translation += equivalent+' '
+    return translation
 
 loop = True
 while loop:
